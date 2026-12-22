@@ -1,1 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
 
+<mdscript
+    name="Rlg_random_ship_paint">
+
+        <cues>
+
+            <cue
+                name="Add_ui_button"
+                instantiate="true"
+                namespace="this">
+                    <conditions>
+                        <event_cue_signalled cue="md.Interact_Menu_API.Get_Actions">
+                        </event_cue_signalled>
+                        <check_value value="event.param.$object and event.param.$object.isclass.{class.ship} and event.param.$object.owner == faction.player">
+                        </check_value>
+                    </conditions>
+                    <action>
+                        <signal_cue_instantly
+                            cue="md.Interact_Menu_API.Add_Action"
+                            param="table[
+                                $id = 'rlg_random_paint_button',
+                                $text = 'Randomise paint',
+                                $callback = Randomise_paint,
+                                $section = 'guidance',
+                                $active = true,
+                                $keep_open = false,]">
+                        </signal_cue_instantly>
+                    </action>
+            </cue>
+
+            <cue
+                name="Randomise_paint"
+                instantiate="true"
+                namespace="this">
+                    <conditions>
+                        <event_cue_signalled>
+                        </event_cue_signalled>
+                    </conditions>
+                    <action>
+                        <set_value
+                            name="selected_ships" exact="event_param.$selectedplayerships">
+                        </set_value>
+                    </action>
+            </cue>
+
+        </cues>
+
+</mdscript>
