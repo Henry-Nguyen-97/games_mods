@@ -1,3 +1,3 @@
-# Mod list
+# Games
 
-[X4: Foundations](/x4_foundations)
+- [X4: Foundations](/x4_foundations)
