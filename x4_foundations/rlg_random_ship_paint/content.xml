@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<content
+	id="rlg_random_ship_paint"
+	name="Random Ship Paint"
+	description="A UI button that randomises paint jobs for selected ships"
+	author="rlg"
+	version="100"
+	date="2026-12-23"
+	save="0"
+	enabled="1"
+	sync="0">
+
+		<!--Base game-->
+		<dependency 
+			version="900">
+		</dependency>
+		<!--Mod Support APIs-->
+		<dependency
+			id="ws_2042901274"
+			version="100">
+		</dependency>
+</content>
