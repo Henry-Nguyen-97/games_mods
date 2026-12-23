@@ -1,1 +1,7 @@
 # Mod list
+
+My mods for X4: Foundations. All of them need game version 9.0 or later.
+
+| Mod | What it does | Other mods needed |
+|---|---|---|
+| [Random Ship Paint](rlg_random_ship_paint) | Adds a right-click option that gives each selected ship its own free random paint, and shows how many ships will be painted. Includes paints added by other mods. Two ships can get the same paint. | [Mod Support APIs](https://www.nexusmods.com/x4foundations/mods/503) |
