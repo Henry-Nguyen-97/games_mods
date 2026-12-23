@@ -88,7 +88,6 @@
                         <get_ware_definition result="$Paints_list" tags="tag.paintmod"/>
                         <do_if value="$Paints_list.count gt 0">
                             <do_for_each name="$Ship" in="$Ships_to_paint">
-                                <show_notification text="'%s (%s)'.[$Ship.knownname, $Ship.idcode]"/>
                                 <add_paint_mod object="$Ship" ware="$Paints_list.random"/>
                             </do_for_each>
                             <show_notification text="'Repaint %s ships'.[$Ships_to_paint.count]"/>
