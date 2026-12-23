@@ -100,7 +100,7 @@
                             </show_notification>
                         </do_if>
                         <do_else>
-                            give m
+                            <show_notification text="'No paint found'">
                             </show_notification>
                         </do_else>
                     </actions>
