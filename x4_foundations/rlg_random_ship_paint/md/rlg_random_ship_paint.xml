@@ -19,8 +19,10 @@
                         </append_to_list>
                     </do_if>
                     <do_else>
-                        <set_value name="$Ships_to_paint" exact="event.param.$selectedplayerships.clone">
-                        </set_value>
+                        <do_for_each name="$Ship" in="event.param.$selectedplayerships">
+                            <append_to_list name="$Ships_to_paint" exact="$Ship">
+                            </append_to_list>
+                        </do_for_each>
                         <append_to_list name="$Ships_to_paint" exact="event.param.$object">
                         </append_to_list>
                     </do_else>
