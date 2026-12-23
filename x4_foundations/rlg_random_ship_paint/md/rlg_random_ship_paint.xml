@@ -48,7 +48,7 @@
                             cue="md.Interact_Menu_API.Add_Action"
                             param="table[
                                 $id = 'rlg_random_paint_button',
-                                $text = 'Randomise paint (%d)'.[$Ships_to_paint.count],
+                                $text = 'Randomise paint (%s)'.[$Ships_to_paint.count],
                                 $callback = Randomise_paint,
                                 $section = 'guidance',
                                 $active = true,
