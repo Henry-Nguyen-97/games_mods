@@ -5,6 +5,23 @@
 
         <cues>
 
+            <library name="Selection_check">
+                <actions>
+                    <set_value name="$Ships_to_paint" exact="[]">
+                    </set_value>
+                    <do_if value="event.param.$selectedplayerships.count == 1 and event.param.$selectedplayerships.{1} == player.container">
+                        <append_to_list name="$Ships_to_paint" exact="event.param.$object">
+                        </append_to_list>
+                    </do_if>
+                    <do_else>
+                        <set_value name="$Ships_to_paint" exact="event.param.$selectedplayerships.clone">
+                        </set_value>
+                        <append_to_list name="$Ships_to_paint" exact="event.param.$object">
+                        </append_to_list>
+                    </do_else>
+                </actions>
+            </library>
+
             <cue
                 name="Add_ui_button"
                 instantiate="true"
@@ -15,18 +32,20 @@
                         <check_value value="event.param.$object and event.param.$object.isclass.{class.ship} and event.param.$object.owner == faction.player">
                         </check_value>
                     </conditions>
-                    <action>
+                    <actions>
+                        <include_actions ref="Selection_check">
+                        </include_actions>
                         <signal_cue_instantly
                             cue="md.Interact_Menu_API.Add_Action"
                             param="table[
                                 $id = 'rlg_random_paint_button',
-                                $text = 'Randomise paint',
+                                $text = 'Randomise paint (%d)'.[$Ships_to_paint.count],
                                 $callback = Randomise_paint,
                                 $section = 'guidance',
                                 $active = true,
                                 $keep_open = false,]">
                         </signal_cue_instantly>
-                    </action>
+                    </actions>
             </cue>
 
             <cue
@@ -37,11 +56,16 @@
                         <event_cue_signalled>
                         </event_cue_signalled>
                     </conditions>
-                    <action>
-                        <set_value
-                            name="selected_ships" exact="event_param.$selectedplayerships">
-                        </set_value>
-                    </action>
+                    <actions>
+                        <include_actions ref="Selection_check">
+                        </include_actions>
+                        <get_ware_definition result="$Paints_list" tags="tag.paintmod">
+                        </get_ware_definition>
+                        <do_for_each name="$Ship" in="$Ships_to_paint">
+                            <add_paint_mod object="$Ship" ware="$Paints_list.random">
+                            </add_paint_mod>
+                        </do_for_each>
+                    </actions>
             </cue>
 
         </cues>
