@@ -10,25 +10,30 @@
                  The game leaves the clicked ship ($object) out of its own
                  list, so it is added back here. If the list holds only the
                  ship the player is in, the player did not select it, so the
-                 list is ignored. -->
+                 list is ignored.
+                 Other mods can add ships to the game's list, so
+                 repeats are skipped and the count is done on our
+                 own list. -->
             <library name="Selection_check">
                 <actions>
                     <set_value name="$Ships_to_paint" exact="[]"/>
 
-                    <!-- The clicked ship, added in every case -->
+                    <do_for_each name="$Ship" in="event.param.$selectedplayerships">
+                        <do_if value="$Ship != event.param.$object
+                                    and not $Ship.isclass.{class.ship_xs}
+                                    and $Ship.isoperational">
+                            <append_to_list name="$Ships_to_paint" exact="$Ship" unique="true"/>
+                        </do_if>
+                    </do_for_each>
+
+                    <do_if value="$Ships_to_paint.count == 1
+                                and $Ships_to_paint.{1} == player.container">
+                        <set_value name="$Ships_to_paint" exact="[]"/>
+                    </do_if>
+
                     <do_if value="not event.param.$object.isclass.{class.ship_xs}
                                 and event.param.$object.isoperational">
                         <append_to_list name="$Ships_to_paint" exact="event.param.$object"/>
-                    </do_if>
-
-                    <!-- The rest of the selection, unless it is only the ship the player is in -->
-                    <do_if value="not (event.param.$selectedplayerships.count == 1
-                                and event.param.$selectedplayerships.{1} == player.container)">
-                        <do_for_each name="$Ship" in="event.param.$selectedplayerships">
-                            <do_if value="not $Ship.isclass.{class.ship_xs} and $Ship.isoperational">
-                                <append_to_list name="$Ships_to_paint" exact="$Ship"/>
-                            </do_if>
-                        </do_for_each>
                     </do_if>
                 </actions>
             </library>
