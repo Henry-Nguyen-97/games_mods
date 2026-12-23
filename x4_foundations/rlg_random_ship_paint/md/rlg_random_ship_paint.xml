@@ -5,7 +5,8 @@
         <cues>
              <!-- Builds the list of ships to paint.
                  Needs: event.param from the Interact Menu API.
-                 Sets: $Ships_to_paint.
+                 Sets: $Ships_to_paint (can be empty).
+                 Drones (ship_xs) and wrecks are left out.
                  The game leaves the clicked ship ($object) out of its own
                  list, so it is added back here. If the list holds only the
                  ship the player is in, the player did not select it, so the
@@ -14,23 +15,32 @@
                 <actions>
                     <set_value name="$Ships_to_paint" exact="[]">
                     </set_value>
-                    <do_if value="event.param.$selectedplayerships.count == 1 and event.param.$selectedplayerships.{1} == player.container">
-                        <append_to_list name="$Ships_to_paint" exact="event.param.$object">
-                        </append_to_list>
+                    <do_if value="event.param.$selectedplayerships.count == 1
+                                and event.param.$selectedplayerships.{1} == player.container">
+                        <do_if value="event.param.$object.isoperational">
+                            <append_to_list name="$Ships_to_paint" exact="event.param.$object">
+                            </append_to_list>
+                        </do_if>
                     </do_if>
                     <do_else>
                         <do_for_each name="$Ship" in="event.param.$selectedplayerships">
-                            <append_to_list name="$Ships_to_paint" exact="$Ship">
-                            </append_to_list>
+                            <do_if value="not $Ship.isclass.{class.ship_xs} and $Ship.isoperational">
+                                <append_to_list name="$Ships_to_paint" exact="$Ship">
+                                </append_to_list>
+                            </do_if>
                         </do_for_each>
-                        <append_to_list name="$Ships_to_paint" exact="event.param.$object">
-                        </append_to_list>
+                        <do_if value="not event.param.$object.isclass.{class.ship_xs} and event.param.$object.isoperational">
+                            <append_to_list name="$Ships_to_paint" exact="event.param.$object">
+                            </append_to_list>
+                        </do_if>
                     </do_else>
                 </actions>
             </library>
 
-            <!-- Adds the "Randomise paint" option to the right-click menu.
-                 Runs: each time a menu opens on a ship the player owns.
+             <!-- Adds the "Randomise paint" option to the right-click menu,
+                 with the number of ships that will be painted.
+                 Runs: each time a menu opens on a ship the player owns,
+                 except drones.
                  The menu is rebuilt every time, so the option has to be
                  added every time too. -->
             <cue
@@ -40,7 +50,10 @@
                     <conditions>
                         <event_cue_signalled cue="md.Interact_Menu_API.Get_Actions">
                         </event_cue_signalled>
-                        <check_value value="event.param.$object and event.param.$object.isclass.{class.ship} and event.param.$object.owner == faction.player">
+                        <check_value value="event.param.$object
+                                            and event.param.$object.isclass.{class.ship}
+                                            and not event.param.$object.isclass.{class.ship_xs}
+                                            and event.param.$object.owner == faction.player">
                         </check_value>
                     </conditions>
                     <actions>
@@ -54,14 +67,17 @@
                                 $callback = Randomise_paint,
                                 $section = 'guidance',
                                 $active = true,
-                                $keep_open = false,]">
+                                $keep_open = false,
+                                $mouseover = 'Paint selected ship(s) with a random paint']">
                         </signal_cue_instantly>
                     </actions>
             </cue>
 
-             <!-- Gives each ship in the list its own random paint.
+             <!-- Gives each ship in the list its own random paint, then tells
+                 the player how many were painted.
                  Runs: when the option is clicked (signalled by the API).
-                 Paints are picked separately, so two ships can match. -->
+                 Paints are picked separately, so two ships can match.
+                 If the game has no paints, it only shows a message. -->
             <cue
                 name="Randomise_paint"
                 instantiate="true"
@@ -75,10 +91,18 @@
                         </include_actions>
                         <get_ware_definition result="$Paints_list" tags="tag.paintmod">
                         </get_ware_definition>
-                        <do_for_each name="$Ship" in="$Ships_to_paint">
-                            <add_paint_mod object="$Ship" ware="$Paints_list.random">
-                            </add_paint_mod>
-                        </do_for_each>
+                        <do_if value="$Paints_list.count gt 0">
+                            <do_for_each name="$Ship" in="$Ships_to_paint">
+                                <add_paint_mod object="$Ship" ware="$Paints_list.random">
+                                </add_paint_mod>
+                            </do_for_each>
+                            <show_notification text="'Repaint %s ships'.[$Ships_to_paint.count]">
+                            </show_notification>
+                        </do_if>
+                        <do_else>
+                            give m
+                            </show_notification>
+                        </do_else>
                     </actions>
             </cue>
         </cues>
