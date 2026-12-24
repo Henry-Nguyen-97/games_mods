@@ -5,7 +5,7 @@
 	name="Random Ship Paint"
 	description="A UI button that randomises paint jobs for selected ships"
 	author="rlg97"
-	version="100"
+	version="101"
 	date="2026-12-23"
 	save="0"
 	enabled="1"
