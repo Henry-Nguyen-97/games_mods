@@ -8,12 +8,12 @@
                  Sets: $Ships_to_paint (can be empty).
                  Drones (ship_xs) and wrecks are left out.
                  The game leaves the clicked ship ($object) out of its own
-                 list, so it is added back here. If the list holds only the
-                 ship the player is in, the player did not select it, so the
-                 list is ignored.
-                 Other mods can add ships to the game's list, so
-                 repeats are skipped and the count is done on our
-                 own list. -->
+                 list, so it is added back here.
+                 Other mods can add ships to the game's list, so repeats
+                 are skipped and the count is done on our own list.
+                 If the list holds only the ship the player is piloting,
+                 the game added it by itself, so the list is emptied.
+                 Standing on a ship does not count as piloting. -->
             <library name="Selection_check">
                 <actions>
                     <set_value name="$Ships_to_paint" exact="[]"/>
@@ -27,7 +27,7 @@
                     </do_for_each>
 
                     <do_if value="$Ships_to_paint.count == 1
-                                and $Ships_to_paint.{1} == player.container">
+                                and $Ships_to_paint.{1} == player.occupiedship">
                         <set_value name="$Ships_to_paint" exact="[]"/>
                     </do_if>
 
