@@ -3,7 +3,7 @@
 <diff>
     <add sel="/themes">
         <theme id="rlg_random_paint" default="error_theme" name="Random">
-            <group faction="player" paintmod="paintmod_0006"/>
+            <group faction="player" paintmod="rlg_random_paintmod"/>
         </theme>
     </add>
 </diff>
