@@ -97,5 +97,20 @@
                         </do_else>
                     </actions>
             </cue>
+
+             <!-- Gives the player the blueprint for the "Random" paint, so its
+                 square shows up in the Default Ship Skin menu. The game only
+                 lists paints the player owns.
+                 Runs: once, the first time a save is loaded with the mod.
+                 The blueprint is saved with the game, so it does not have
+                 to run again. -->
+            <cue name="Unlock_random_paint">
+                <conditions>
+                    <event_game_loaded/>
+                </conditions>
+                <actions>
+                    <add_blueprints wares="[ware.rlg_random_paintmod]"/>
+                </actions>
+            </cue>
         </cues>
 </mdscript>
