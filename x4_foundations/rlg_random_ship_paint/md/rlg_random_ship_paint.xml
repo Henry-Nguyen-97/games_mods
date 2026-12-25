@@ -75,7 +75,8 @@
                  the player how many were painted.
                  Runs: when the option is clicked (signalled by the API).
                  Paints are picked separately, so two ships can match.
-                 If the game has no paints, it only shows a message. -->
+                 If the game has no paints, it only shows a message.
+                 The "Random" placeholder paint is never picked.-->
             <cue
                 name="Randomise_paint"
                 instantiate="true"
@@ -86,6 +87,7 @@
                     <actions>
                         <include_actions ref="Selection_check"/>
                         <get_ware_definition result="$Paints_list" tags="tag.paintmod"/>
+                        <remove_from_list name="$Paints_list" exact="ware.rlg_random_paintmod"/>
                         <do_if value="$Paints_list.count gt 0">
                             <do_for_each name="$Ship" in="$Ships_to_paint">
                                 <add_paint_mod object="$Ship" ware="$Paints_list.random"/>
@@ -111,6 +113,31 @@
                 <actions>
                     <add_blueprints wares="[ware.rlg_random_paintmod]"/>
                 </actions>
+            </cue>
+
+            <!-- Gives a newly built ship a random paint if "Random" is the
+                 default ship skin.
+                 Runs: each time a ship is built for the player.
+                 MD cannot read the default skin, but the game puts its paint
+                 on every new ship. So if the ship has our "Random" paint,
+                 the player picked Random.
+                 That paint is only a placeholder, so it is taken out of the
+                 list before picking.
+                 Captured and gifted ships are not built, so they are left
+                 alone. -->
+            <cue
+                name="Random_new_ship_paint"
+                instantiate="true"
+                namespace="this">
+                    <conditions>
+                        <event_player_built_ship/>
+                        <check_value value="event.param.haspaintmod.{ware.rlg_random_paintmod}"/>
+                    </conditions>
+                    <actions>
+                        <get_ware_definition result="$Paints_list" tags="tag.paintmod"/>
+                        <remove_from_list name="$Paints_list" exact="ware.rlg_random_paintmod"/>
+                        <add_paint_mod object="event.param" ware="$Paints_list.random"/>
+                    </actions>
             </cue>
         </cues>
 </mdscript>
