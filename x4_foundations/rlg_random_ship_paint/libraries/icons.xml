@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+ <!-- The dice picture on the "Random" square.
+         The game finds a paint's picture by name, so the name must be the
+         same as the paint's id. The picture itself is already in the
+         game. -->
 <diff>
     <add sel="/icons">
         <icon name="rlg_random_paintmod" texture="assets\textures\ui\menu\menu_shuffle.tga" height="128" width="128"></icon>

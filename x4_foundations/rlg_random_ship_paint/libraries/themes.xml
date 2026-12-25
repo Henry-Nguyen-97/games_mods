@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+  <!-- Adds the "Random" square to the Default Ship Skin menu.
+         The paintmod is only a placeholder. The MD script swaps it for a
+         random paint when a ship is built.
+         The square is only shown if the player owns the paint, so the MD
+         script also gives them the blueprint. -->
 <diff>
     <add sel="/themes">
         <theme id="rlg_random_paint" default="error_theme" name="Random">

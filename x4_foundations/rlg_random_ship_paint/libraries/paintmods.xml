@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+ <!-- How the placeholder paint looks on a ship.
+         Same look as paintmod_0006. It is only seen until the random paint
+         replaces it. -->
 <diff>
     <add sel="/paintmods">
         <paint ware="rlg_random_paintmod" quality="1" hue="143" brightness="-0.8" saturation="-0.8" metal="0.2"/>

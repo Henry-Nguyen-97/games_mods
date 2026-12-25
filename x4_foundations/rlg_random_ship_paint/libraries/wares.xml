@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+  <!-- The placeholder paint as an item in the game.
+         Copied from paintmod_0006, with its own id and name.
+         The id must match paintmods.xml, icons.xml, themes.xml and the
+         MD script. -->
 <diff>
     <add sel="/wares">
         <ware id="rlg_random_paintmod" name="Random" description="Random paint" transport="inventory" volume="1" tags="inventory paintmod">
