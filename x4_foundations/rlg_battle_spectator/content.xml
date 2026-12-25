@@ -1,1 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 
+<content
+	id="rlg_battle_spectator"
+	name="Battle Spectator"
+	description="An unarmed ship that every faction ignores, made for watching battles up close"
+	author="rlg97"
+	version="100"
+	date="2026-12-25"
+	save="0"
+	enabled="1"
+	sync="0">
+
+		<!--Base game-->
+		<dependency 
+			version="900">
+		</dependency>
+</content>
