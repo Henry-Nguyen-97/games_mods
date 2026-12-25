@@ -3,10 +3,10 @@
 <content
 	id="rlg_random_ship_paint"
 	name="Random Ship Paint"
-	description="A UI button that randomises paint jobs for selected ships"
+	description="Gives ships a random paint, with a right-click button for selected ships and a Random default skin for new ones"
 	author="rlg97"
-	version="101"
-	date="2026-12-23"
+	version="110"
+	date="2026-12-25"
 	save="0"
 	enabled="1"
 	sync="0">
