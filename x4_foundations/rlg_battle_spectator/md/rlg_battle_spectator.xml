@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!-- Puts the permanent cloak on every Battle Spectator Dart the player builds -->
+<!-- Puts the permanent cloak on every Battle Spectator Dart the player builds and make them invulnerable -->
 <mdscript name="Rlg_battle_spectator">
 			<cues>
 				<cue
