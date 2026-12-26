@@ -1,1 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="" class="ship_s">
+    <component ref="ship_gen_s_racer_01" />
+    <properties>
+      <identification name="Dart Spectator" description="[your text]" icon="ship_s_racer_01" />
+      <software> ... </software>
+      <jerk> ... </jerk>
+      <storage missile="0" />
+      <hull max="2100" />
+      <glow engine="1" />
+      <secrecy level="2" />
+      <steeringcurve> ... </steeringcurve>
+      <purpose primary="racing" />
+      <people capacity="0" />
+      <sounds> ... </sounds>
+      <physics mass="3.2"> ... </physics>
+      <thruster tags="small" />
+      <loadouts> ... </loadouts>
+      <ship type="fighter" prestige="40" />
+    </properties>
+    <connections> ... </connections>
+  </macro>
+</macros>

@@ -1,1 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<diff>
+    <add sel="/wares">
+        <ware
+            id="rlg_battle_spectator_dart"
+            name="Battle Spectator"
+            description="A ship for spectating battles up close"
+            transport="ship"
+            volume="1"
+            tags="ship">
+                <price min="1" average="1" max="1"/>
+                <production time="1" amount="1" method="default" name="{20206,101}"/>
+                <component ref=""/>
+                <restriction licence="generaluseship"/>
+                <owner faction="argon"/>
+                <owner faction="antigone"/>
+                <owner faction="teladi"/>
+                <owner faction="ministry"/>
+                <owner faction="paranid"/>
+                <owner faction="holyorder"/>
+                <owner faction="alliance"/>
+                <owner faction="split"/>
+                <owner faction="freesplit"/>
+                <owner faction="terran"/>
+                <owner faction="pioneers"/>
+                <owner faction="loanshark"/>
+                <owner faction="scavenger"/>
+                <owner faction="boron"/>
+        </ware>
+    </add>
+</diff>
 
