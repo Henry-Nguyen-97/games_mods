@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aiscript name="order.rlg.spectate" version="1">
+    <order id="Rlg_spectate" name="'Spectate'" description="'Roam around the target'" category="navigation" allowinloop="false" infinite="true">
+        <params>
+            <param name="destination" type="position" text="Spectate area">
+                <input_param name="class" value="class.sector"/>
+            </param>
+            <param name="radius" type="length" default="this.ship.maxradarrange" text="Radius">
+                <input_param name="min" value="1km"/>
+                <input_param name="max" value="[this.ship.maxradarrange, 1km].max"/>
+                <input_param name="step" value="1km"/>
+            </param>
+        </params>
+
+        <requires>
+            <match macro="macro.rlg_battle_spectator_dart_macro"/>
+            <location object="$destination.{1}" position="$destination.{2}" radius="$radius"/>
+        </requires>
+    </order>
+
+    <attention min="unknown">
+        <actions>
+            <!-- If the ship isn't in the area yet, fly there first -->
+            <do_if value="(this.sector != $destination.{1})
+                        or (this.ship.distanceto.[$destination.{1}, $destination.{2}] gt $radius)">
+                <run_script name="'move.generic'">
+                    <param name="destination" value="$destination.{1}"/>
+                    <param name="position" value="$destination.{2}"/>
+                    <param name="endintargetzone" value="true"/>
+                </run_script>
+            </do_if>
+
+            <set_order_syncpoint_reached order="this.ship.order"/>
+
+            <!-- Keep picking random spots in the area and flying to them until given another order -->
+            <do_while value="true">
+                <get_safe_pos result="$spot" sector="$destination.{1}" value="$destination.{2}" max="$radius" radius="this.ship.size/2f"/>
+                <move_to object="this.ship" destination="$destination.{1}" uselocalhighways="false">
+                    <position value="$spot"/>
+                </move_to>
+                <wait min="1s" max="1s"/>
+            </do_while>
+        </actions>
+</aiscript>
