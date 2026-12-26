@@ -1,3 +1,5 @@
 <index>
     <entry name="rlg_battle_spectator_dart" value="extensions\rlg_battle_spectator\assets\units\size_s\rlg_battle_spectator_dart" />
+    <entry name="rlg_battle_spectator_engine" value="extensions\rlg_battle_spectator\assets\props\engines\rlg_battle_spectator_engine" />
+    <entry name="rlg_battle_spectator_shield" value="extensions\rlg_battle_spectator\assets\props\surfaceelements\rlg_battle_spectator_shield" />
 </index>

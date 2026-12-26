@@ -22,7 +22,7 @@
                         <ware ware="hullparts" amount="193"/>
                     </primary>
                 </production>
-                <component ref="rlg_battle_spectator_dart"/>
+                <component ref="rlg_battle_spectator_dart_macro"/>
                 <restriction licence="generaluseship"/>
                 <owner faction="argon"/>
                 <owner faction="antigone"/>

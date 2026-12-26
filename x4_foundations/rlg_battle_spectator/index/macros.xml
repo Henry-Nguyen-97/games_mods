@@ -1,3 +1,5 @@
 <index>
     <entry name="rlg_battle_spectator_dart_macro" value="extensions\rlg_battle_spectator\assets\units\size_s\macros\rlg_battle_spectator_dart_macro" />
+    <entry name="rlg_battle_spectator_engine_macro" value="extensions\rlg_battle_spectator\assets\props\engines\macros\rlg_battle_spectator_engine_macro" />
+    <entry name="rlg_battle_spectator_shield_macro" value="extensions\rlg_battle_spectator\assets\props\surfaceelements\macros\rlg_battle_spectator_shield_macro" />
 </index>
