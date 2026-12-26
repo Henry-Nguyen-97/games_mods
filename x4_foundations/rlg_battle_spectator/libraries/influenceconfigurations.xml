@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Permanent radar cloak for the Battle Spectator.
+    - sustainvalue 0: can't be seen from any distance
+    - sustainduration -1: never runs out
+-->
+<diff>
+    <add sel="/influencelistconfigurations">
+        <influencelist id="rlg_battle_spectator_cloak">
+            <influences>
+                <influence type="radarcloak">
+                    <profile type="envelope" sustainvalue="0" sustainduration="-1"/>
+                </influence>
+            </influences>
+        </influencelist>
+    </add>
+</diff>

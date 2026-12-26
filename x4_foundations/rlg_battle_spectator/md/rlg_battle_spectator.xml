@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+<!-- Puts the permanent cloak on every Battle Spectator Dart the player builds -->
 <mdscript name="Rlg_battle_spectator">
 			<cues>
+				<cue
+					name="Apply_cloak"
+					instantiate="true">
+						<conditions>
+							<event_player_built_ship/>
+							<check_value value="event.param.macro == macro.rlg_battle_spectator_dart_macro"/>
+						</conditions>
+						<actions>
+							<apply_influencelist object="event.param" influencelist="'rlg_battle_spectator_cloak'"/>
+						</actions>
+				</cue>
 			</cues>
 </mdscript>
