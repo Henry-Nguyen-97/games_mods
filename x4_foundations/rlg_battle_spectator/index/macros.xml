@@ -1,3 +1,4 @@
+<!-- Tells the game where to find the Battle Spectator's ship, engine and shield models -->
 <index>
     <entry name="rlg_battle_spectator_dart_macro" value="extensions\rlg_battle_spectator\assets\units\size_s\macros\rlg_battle_spectator_dart_macro" />
     <entry name="rlg_battle_spectator_engine_macro" value="extensions\rlg_battle_spectator\assets\props\engines\macros\rlg_battle_spectator_engine_macro" />
