@@ -14,8 +14,8 @@
 
         <requires>
             <match macro="macro.rlg_battle_spectator_dart_macro"/>
-            <location object="$destination.{1}" position="$destination.{2}" radius="$radius"/>
         </requires>
+        <location object="$destination.{1}" position="$destination.{2}" radius="$radius"/>
     </order>
 
     <attention min="unknown">
@@ -41,4 +41,5 @@
                 <wait min="1s" max="1s"/>
             </do_while>
         </actions>
+    </attention>
 </aiscript>
