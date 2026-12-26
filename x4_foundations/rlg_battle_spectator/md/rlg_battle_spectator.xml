@@ -12,6 +12,7 @@
 						</conditions>
 						<actions>
 							<apply_influencelist object="event.param" influencelist="'rlg_battle_spectator_cloak'"/>
+							<set_object_min_hull object="event.param" exact="100"/>
 						</actions>
 				</cue>
 			</cues>

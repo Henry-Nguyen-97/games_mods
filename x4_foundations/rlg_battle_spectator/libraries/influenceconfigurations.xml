@@ -2,7 +2,7 @@
 
 <!--
     Permanent radar cloak for the Battle Spectator.
-    - sustainvalue 0: can't be seen from any distance
+    - sustainvalue 0.001: can only be seen from a few metres away (the game ignores 0)
     - sustainduration -1: never runs out
 -->
 <diff>
