@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+<!--
+    Adds the Battle Spectator Dart to the game's ware list, so it can be bought.
+    - Price, build time and materials are the same as the Dart
+    - Only needs the basic ship licence
+    - Sold by every faction with a wharf
+-->
 <diff>
     <add sel="/wares">
         <ware
             id="rlg_battle_spectator_dart"
-            name="Battle Spectator"
+            name="Battle Spectator Dart"
             description="A ship for spectating battles up close"
             transport="ship"
             volume="1"
             tags="ship">
-                <price min="1" average="1" max="1"/>
-                <production time="1" amount="1" method="default" name="{20206,101}"/>
+                <price min="294823" average="346850" max="398878"/>
+                <production time="14" amount="1" method="default" name="{20206,101}">
+                    <primary>
+                        <ware ware="energycells" amount="1821"/>
+                        <ware ware="hullparts" amount="193"/>
+                    </primary>
+                </production>
                 <component ref=""/>
                 <restriction licence="generaluseship"/>
                 <owner faction="argon"/>

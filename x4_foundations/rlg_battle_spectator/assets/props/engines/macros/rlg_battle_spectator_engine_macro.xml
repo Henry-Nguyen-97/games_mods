@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--Exported by: Olivier (192.168.3.134) on 2026-03-10 16:20:15-->
+<!-- Copy of the Dart's Mk2 race engine, same performance, only fits the Battle Spectator -->
 <macros>
-  <macro name="engine_gen_s_racer_01_mk2_macro" class="engine">
-    <component ref="engine_gen_s_racer_01" />
+  <macro name="rlg_battle_spectator_engine_macro" class="engine">
+    <component ref="rlg_battle_spectator_engine" />
     <properties>
-      <identification name="{20107,1924}" basename="{20107,1921}" shortname="{20107,1925}" description="{20107,1922}" mk="2" />
+      <identification name="Battle Spectator Engine" basename="Battle Spectator Engine" shortname="BSE" description="Engine for the battle spectator Dart" mk="1" />
       <boost duration="7" recharge="36" thrust="4.6" acceleration="4.6" attack="0.25" release="3" coast="1.35" />
       <travel charge="0" thrust="9.5" attack="38" release="30" />
       <thrust forward="710" reverse="710" />
