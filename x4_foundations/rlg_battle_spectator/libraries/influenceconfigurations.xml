@@ -10,7 +10,7 @@
         <influencelist id="rlg_battle_spectator_cloak">
             <influences>
                 <influence type="radarcloak">
-                    <profile type="envelope" sustainvalue="0.1" sustainduration="-1"/>
+                    <profile type="envelope" sustainvalue="0.001" sustainduration="-1"/>
                 </influence>
             </influences>
         </influencelist>
