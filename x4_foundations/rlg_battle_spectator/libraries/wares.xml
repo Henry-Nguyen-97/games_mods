@@ -22,7 +22,7 @@
                         <ware ware="hullparts" amount="193"/>
                     </primary>
                 </production>
-                <component ref=""/>
+                <component ref="rlg_battle_spectator_dart"/>
                 <restriction licence="generaluseship"/>
                 <owner faction="argon"/>
                 <owner faction="antigone"/>
@@ -38,6 +38,66 @@
                 <owner faction="loanshark"/>
                 <owner faction="scavenger"/>
                 <owner faction="boron"/>
+        </ware>
+
+        <!-- Engine for the Battle Spectator, same price, build time and materials as the Dart's race engine -->
+        <ware id="rlg_battle_spectator_engine" name="Battle Spectator Engine" description="Engine for the battle spectator Dart" group="engines" transport="equipment" volume="1" tags="engine equipment">
+            <price min="289637" average="321819" max="354000"/>
+            <production time="10" amount="1" method="default" name="{20206,101}">
+                <primary>
+                    <ware ware="antimatterconverters" amount="55"/>
+                    <ware ware="energycells" amount="603"/>
+                    <ware ware="engineparts" amount="103"/>
+                </primary>
+            </production>
+            <component ref="rlg_battle_spectator_engine_macro"/>
+            <icon video="engine_gen_s_racer_01_mk2_video_macro"/>
+            <restriction licence="generaluseequipment"/>
+            <use threshold="0"/>
+            <owner faction="argon"/>
+            <owner faction="antigone"/>
+            <owner faction="teladi"/>
+            <owner faction="ministry"/>
+            <owner faction="paranid"/>
+            <owner faction="holyorder"/>
+            <owner faction="alliance"/>
+            <owner faction="split"/>
+            <owner faction="freesplit"/>
+            <owner faction="terran"/>
+            <owner faction="pioneers"/>
+            <owner faction="loanshark"/>
+            <owner faction="scavenger"/>
+            <owner faction="boron"/>
+        </ware>
+
+        <!-- Shield for the Battle Spectator, same price, build time and materials as the Dart's race shield -->
+        <ware id="rlg_battle_spectator_shield" name="Battle Spectator Shield" description="Shield for the battle spectator" group="shields" transport="equipment" volume="1" tags="equipment shield">
+            <price min="13242" average="14713" max="16184"/>
+            <production time="10" amount="1" method="default" name="{20206,101}">
+                <primary>
+                    <ware ware="energycells" amount="18"/>
+                    <ware ware="fieldcoils" amount="4"/>
+                    <ware ware="shieldcomponents" amount="3"/>
+                </primary>
+            </production>
+            <component ref="rlg_battle_spectator_shield_macro"/>
+            <icon video="shield_gen_s_racer_01_mk1_video_macro"/>
+            <restriction licence="generaluseequipment"/>
+            <use threshold="0"/>
+            <owner faction="argon"/>
+            <owner faction="antigone"/>
+            <owner faction="teladi"/>
+            <owner faction="ministry"/>
+            <owner faction="paranid"/>
+            <owner faction="holyorder"/>
+            <owner faction="alliance"/>
+            <owner faction="split"/>
+            <owner faction="freesplit"/>
+            <owner faction="terran"/>
+            <owner faction="pioneers"/>
+            <owner faction="loanshark"/>
+            <owner faction="scavenger"/>
+            <owner faction="boron"/>
         </ware>
     </add>
 </diff>
