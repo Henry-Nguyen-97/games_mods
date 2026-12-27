@@ -62,8 +62,8 @@
             <create_order object="this.ship" id="'Rlg_spectate'" default="true">
                 <param name="destination" value="[this.sector, this.ship.relativeposition.{this.sector}]"/>
                 <param name="radius" value="$radius"/>
-                <param name="minwait" value="$minwait * 1s"/>
-                <param name="maxwait" value="$maxwait * 1s"/>
+                <param name="minwait" value="$minwait"/>
+                <param name="maxwait" value="$maxwait"/>
             </create_order>
         </actions>
     </attention>
