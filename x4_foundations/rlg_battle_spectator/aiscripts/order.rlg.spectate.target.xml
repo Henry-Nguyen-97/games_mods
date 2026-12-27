@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Default behaviour for the Battle Spectator: roam around a target ship.
+    Default behaviour for the Battle Spectator: roam around a target ship or station.
     - Goes to the target if it's outside the chosen radius or in another sector
     - Keeps picking random spots around the target and flying to them
     - Each spot moves along with the target
