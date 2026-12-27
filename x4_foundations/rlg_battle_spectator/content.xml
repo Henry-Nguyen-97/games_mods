@@ -15,4 +15,9 @@
 		<dependency 
 			version="900">
 		</dependency>
+		<!--Timelines DLC-->
+		<dependency
+			id="ego_dlc_timelines"
+			version="100">
+		</dependency>
 </content>
