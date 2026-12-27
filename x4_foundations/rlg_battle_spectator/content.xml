@@ -3,10 +3,10 @@
 <content
 	id="rlg_battle_spectator"
 	name="Battle Spectator"
-	description="An unarmed ship that every faction ignores, made for watching battles up close"
+	description="A cloaked, unarmed and unkillable ship for watching battles up close. An AI pilot can roam around a position, ship or station"
 	author="rlg97"
 	version="100"
-	date="2026-12-25"
+	date="2026-12-27"
 	save="1"
 	enabled="1"
 	sync="0">
