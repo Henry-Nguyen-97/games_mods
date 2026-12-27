@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!-- Puts the permanent cloak on every Battle Spectator Dart the player builds and make them invulnerable -->
+<!-- Puts the permanent cloak on every Battle Spectator Dart the player builds -->
 <mdscript name="Rlg_battle_spectator">
 			<cues>
 				<cue
@@ -12,7 +12,6 @@
 						</conditions>
 						<actions>
 							<apply_influencelist object="event.param" influencelist="'rlg_battle_spectator_cloak'"/>
-							<set_object_min_hull object="event.param" exact="100"/>
 						</actions>
 				</cue>
 			</cues>

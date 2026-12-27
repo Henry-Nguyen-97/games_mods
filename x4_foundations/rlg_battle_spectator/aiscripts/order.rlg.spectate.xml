@@ -38,7 +38,7 @@
                 <move_to object="this.ship" destination="$destination.{1}" uselocalhighways="false">
                     <position value="$spot"/>
                 </move_to>
-                <wait min="5s" max="10s"/>
+                <wait min="10s" max="20s"/>
             </do_while>
         </actions>
     </attention>

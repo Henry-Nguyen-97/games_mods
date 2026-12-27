@@ -43,7 +43,7 @@
                 <move_to object="this.ship" destination="$target" uselocalhighways="false" relativemovement="true" torelativemovement="true">
                     <position value="$spot_relative"/>
                 </move_to>
-                <wait min="5s" max="10s"/>
+                <wait min="10s" max="20s"/>
             </do_while>
 
             <!-- Target destroyed: switch to roaming around where the ship is now -->
