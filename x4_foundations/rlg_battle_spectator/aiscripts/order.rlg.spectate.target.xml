@@ -7,10 +7,10 @@
     - If the target is destroyed, switches to Spectate at the ship's current position
 -->
 <aiscript name="order.rlg.spectate.target" version="1">
-    <order id="Rlg_spectate_target" name="'Spectate target'" description="'Roam around the target'" category="navigation" allowinloop="false" infinite="true">
+    <order id="Rlg_spectate_target" name="Spectate target" description="Roam around the target" category="navigation" allowinloop="false" infinite="true">
         <params>
             <param name="target" type="object" text="Spectate target">
-                <input_param name="class" value="[class.ship]"/>
+                <input_param name="class" value="[class.ship, class.station]"/>
             </param>
             <param name="radius" type="length" default="this.ship.maxradarrange" text="Radius">
                 <input_param name="min" value="1km"/>
@@ -43,7 +43,7 @@
                 <move_to object="this.ship" destination="$target" uselocalhighways="false" relativemovement="true" torelativemovement="true">
                     <position value="$spot_relative"/>
                 </move_to>
-                <wait min="1s" max="1s"/>
+                <wait min="5s" max="10s"/>
             </do_while>
 
             <!-- Target destroyed: switch to roaming around where the ship is now -->

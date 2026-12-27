@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="order.rlg.spectate" version="1">
-    <order id="Rlg_spectate" name="'Spectate'" description="'Roam around the target'" category="navigation" allowinloop="false" infinite="true">
+    <order id="Rlg_spectate" name="Spectate" description="Roam around the position" category="navigation" allowinloop="false" infinite="true">
         <params>
             <param name="destination" type="position" text="Spectate area">
                 <input_param name="class" value="class.sector"/>
@@ -38,7 +38,7 @@
                 <move_to object="this.ship" destination="$destination.{1}" uselocalhighways="false">
                     <position value="$spot"/>
                 </move_to>
-                <wait min="1s" max="1s"/>
+                <wait min="5s" max="10s"/>
             </do_while>
         </actions>
     </attention>
