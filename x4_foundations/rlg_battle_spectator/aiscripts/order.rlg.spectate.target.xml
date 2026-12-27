@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Default behaviour for the Battle Spectator: roam around a target ship.
+    - Goes to the target if it's outside the chosen radius or in another sector
+    - Keeps picking random spots around the target and flying to them
+    - Each spot moves along with the target
+    - If the target is destroyed, switches to Spectate at the ship's current position
+-->
 <aiscript name="order.rlg.spectate.target" version="1">
     <order id="Rlg_spectate_target" name="'Spectate target'" description="'Roam around the target'" category="navigation" allowinloop="false" infinite="true">
         <params>
@@ -20,7 +27,7 @@
 
     <attention min="unknown">
         <actions>
-            <!-- If the ship isn't in the area around the target yet, fly there first. Then keep picking random spots in the area around the target and flying to them until given another order -->
+            <!-- Roam around the target for as long as it's alive -->
             <do_while value="$target.isoperational">
                 <do_if value="(this.sector != $target.sector)
                             or (this.ship.distanceto.{$target} gt $radius)">
@@ -29,6 +36,8 @@
                     </run_script>
                 </do_if>
                 <set_order_syncpoint_reached order="this.ship.order"/>
+
+                <!-- Pick a random spot, then measure it from the target so it moves with it -->
                 <get_safe_pos result="$spot" sector="$target.sector" object="$target" max="$radius" radius="this.ship.size/2f"/>
                 <create_position name="$spot_relative" space="$target" value="$spot" object="$target.sector"/>
                 <move_to object="this.ship" destination="$target" uselocalhighways="false" relativemovement="true" torelativemovement="true">
@@ -38,7 +47,7 @@
             </do_while>
 
             <!-- Target destroyed: switch to roaming around where the ship is now -->
-            <create_order object="this.ship" id="'Rlg.spectate'" default="true">
+            <create_order object="this.ship" id="'Rlg_spectate'" default="true">
                 <param name="destination" value="[this.sector, this.ship.relativeposition.{this.sector}]"/>
                 <param name="radius" value="$radius"/>
             </create_order>
