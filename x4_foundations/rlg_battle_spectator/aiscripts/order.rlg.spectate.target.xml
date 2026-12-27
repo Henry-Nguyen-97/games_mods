@@ -18,16 +18,16 @@
                 <input_param name="step" value="1km"/>
             </param>
 
-            <param name="minwait" type="time" default="8s" text="Minimum wait time">
-                <input_param name="min" value="1s"/>
-                <input_param name="max" value="60s"/>
-                <input_param name="step" value="1s"/>
+            <param name="minwait" type="number" default="8" text="Minimum wait time (s)">
+                <input_param name="min" value="1"/>
+                <input_param name="max" value="60"/>
+                <input_param name="step" value="1"/>
             </param>
 
-            <param name="maxwait" type="time" default="16s" text="Maximum wait time">
-                <input_param name="min" value="1s"/>
-                <input_param name="max" value="60s"/>
-                <input_param name="step" value="1s"/>
+            <param name="maxwait" type="number" default="16" text="Maximum wait time (s)">
+                <input_param name="min" value="1"/>
+                <input_param name="max" value="60"/>
+                <input_param name="step" value="1"/>
             </param>
         </params>
 
@@ -55,15 +55,15 @@
                 <move_to object="this.ship" destination="$target" uselocalhighways="false" relativemovement="true" torelativemovement="true">
                     <position value="$spot_relative"/>
                 </move_to>
-                <wait min="$minwait" max="[$minwait, $maxwait].max"/>
+                <wait min="$minwait * 1s" max="[$minwait, $maxwait].max * 1s"/>
             </do_while>
 
             <!-- Target destroyed: switch to roaming around where the ship is now -->
             <create_order object="this.ship" id="'Rlg_spectate'" default="true">
                 <param name="destination" value="[this.sector, this.ship.relativeposition.{this.sector}]"/>
                 <param name="radius" value="$radius"/>
-                <param name="minwait" value="$minwait"/>
-                <param name="maxwait" value="$maxwait"/>
+                <param name="minwait" value="$minwait * 1s"/>
+                <param name="maxwait" value="$maxwait * 1s"/>
             </create_order>
         </actions>
     </attention>
