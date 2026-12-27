@@ -2,7 +2,7 @@
 
 <!--
     Permanent radar cloak for the Battle Spectator.
-    - sustainvalue 0.001: can only be seen from a few metres away (the game ignores 0)
+    - sustainvalue 0.001: can only be seen by ships from a few metres, stations can see further away (the game ignores 0)
     - sustainduration -1: never runs out
 -->
 <diff>
