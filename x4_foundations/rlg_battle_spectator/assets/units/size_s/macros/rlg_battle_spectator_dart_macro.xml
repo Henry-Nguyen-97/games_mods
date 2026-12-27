@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!-- Copy of the Dart, with its own engine and shield and a hull that can't be damaged -->
 <macros>
   <macro name="rlg_battle_spectator_dart_macro" class="ship_s">
     <component ref="rlg_battle_spectator_dart"/>
