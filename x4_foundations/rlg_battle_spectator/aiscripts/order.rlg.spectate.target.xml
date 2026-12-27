@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aiscript name="order.rlg.spectate.target" version="1">
+    <order id="Rlg_spectate_target" name="'Spectate target'" description="'Roam around the target'" category="navigation" allowinloop="false" infinite="true">
+        <params>
+            <param name="target" type="object" text="Spectate target">
+                <input_param name="class" value="[class.ship]"/>
+            </param>
+            <param name="radius" type="length" default="this.ship.maxradarrange" text="Radius">
+                <input_param name="min" value="1km"/>
+                <input_param name="max" value="[this.ship.maxradarrange, 1km].max"/>
+                <input_param name="step" value="1km"/>
+            </param>
+        </params>
+
+        <requires>
+            <match macro="macro.rlg_battle_spectator_dart_macro"/>
+        </requires>
+        <location object="$target" radius="$radius"/>
+    </order>
+
+    <attention min="unknown">
+        <actions>
+            <!-- If the ship isn't in the area around the target yet, fly there first. Then keep picking random spots in the area around the target and flying to them until given another order -->
+            <do_while value="$target.isoperational">
+                <do_if value="(this.sector != $target.sector)
+                            or (this.ship.distanceto.{$target} gt $radius)">
+                    <run_script name="'move.generic'">
+                        <param name="destination" value="$target"/>
+                    </run_script>
+                </do_if>
+                <set_order_syncpoint_reached order="this.ship.order"/>
+                <get_safe_pos result="$spot" sector="$target.sector" object="$target" max="$radius" radius="this.ship.size/2f"/>
+                <create_position name="$spot_relative" space="$target" value="$spot" object="$target.sector"/>
+                <move_to object="this.ship" destination="$target" uselocalhighways="false" relativemovement="true" torelativemovement="true">
+                    <position value="$spot_relative"/>
+                </move_to>
+                <wait min="1s" max="1s"/>
+            </do_while>
+
+            <!-- Target destroyed: switch to roaming around where the ship is now -->
+            <create_order object="this.ship" id="'Rlg.spectate'" default="true">
+                <param name="destination" value="[this.sector, this.ship.relativeposition.{this.sector}]"/>
+                <param name="radius" value="$radius"/>
+            </create_order>
+        </actions>
+    </attention>
+</aiscript>
